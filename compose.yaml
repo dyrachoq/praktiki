@@ -1,0 +1,31 @@
+name: praktiki
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: praktiki
+      POSTGRES_USER: praktiki
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U praktiki -d praktiki"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:8787}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?Set GOOGLE_CLIENT_SECRET}
+      DATABASE_URL: postgres://praktiki:${DB_PASSWORD}@db:5432/praktiki?sslmode=disable
+volumes:
+  pgdata:

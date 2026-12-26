@@ -1,0 +1,17 @@
+{
+  "name": "praktiki",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "build": "tsc && node build.mjs",
+    "pretest": "go build -o .local/preview.exe ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.94.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

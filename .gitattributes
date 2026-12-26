@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+web/app.js linguist-generated=true
+web/icons.svg linguist-generated=true
